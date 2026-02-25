@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>A Comfortable Invention: The Sneaker — Drag & Drop (Q1–Q5)</title>
+<style>
+  :root{
+    --bg:#f8fafc; --card:#ffffff; --ink:#0f172a;
+    --muted:#64748b; --accent:#2563eb; --accent-2:#9333ea;
+    --ok:#16a34a; --bad:#dc2626; --chip:#eef2ff;
+    --drop:#fff7ed; --border:#e2e8f0; --shadow:0 8px 24px rgba(2,6,23,.08);
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+  .wrap{max-width:980px;margin:auto;padding:24px}
+  h1{font-size:1.5rem;margin:.25rem 0 1rem}
+  .intro{color:var(--muted);margin:-.25rem 0 1.5rem}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media (min-width:960px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+  .qtitle{font-weight:700;margin:0 0 .75rem}
+  .small{font-size:.95rem;color:var(--muted)}
+  .passage{background:#fcfcfe;border:1px dashed var(--border);padding:12px;border-radius:12px}
+  .sent{margin:.35rem 0}
+  .snum{color:#475569;font-weight:700;margin-right:.35rem}
+  .drop{display:inline-flex;align-items:center;min-width:140px;min-height:36px;padding:4px 8px;background:var(--drop);
+        border:2px dashed #f59e0b;border-radius:999px;color:#7c2d12;vertical-align:baseline}
+  .drop[data-filled="true"]{border-style:solid;border-color:#f59e0b}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin:.5rem 0 0}
+  .choice{user-select:none;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--chip);
+          color:#1e293b;border:1px solid #c7d2fe;border-radius:999px;cursor:grab}
+  .choice[draggable="true"]:active{cursor:grabbing}
+  .choice[data-used="true"]{opacity:.5;pointer-events:none}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;background:#dbeafe;border:1px solid #93c5fd;border-radius:999px;cursor:pointer}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:.75rem}
+  button{appearance:none;background:var(--accent);color:white;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:600}
+  button.secondary{background:#0ea5e9}
+  button.ghost{background:#e2e8f0;color:#0f172a}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  .feedback{margin-top:.5rem;font-weight:700}
+  .ok{color:var(--ok)}
+  .bad{color:var(--bad)}
+  /* radio MC */
+  .mc{display:grid;gap:.5rem;margin:.5rem 0}
+  .mc label{display:flex;gap:.5rem;align-items:start;background:#f8fafc;border:1px solid var(--border);padding:8px;border-radius:10px;cursor:pointer}
+  /* modal */
+  .modal-back{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .modal{background:white;border-radius:14px;max-width:460px;width:100%;padding:16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+  .modal h3{margin:.25rem 0 .25rem}
+  .modal p{color:var(--muted);margin:.25rem 0 1rem}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;padding:.1rem .35rem;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#334155}
+  .foot{margin-top:1.25rem;font-size:.85rem;color:#475569}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>“A Comfortable Invention: The Sneaker” — Interactive Revising & Editing (Q1–Q5)</h1>
+  <p class="intro">Drag the correct answer into the sentence, <span class="kbd">click</span> an inserted chip to return it, then choose <b>Submit</b>. You’ll be asked to confirm your final answer before it’s accepted.</p>
+
+  <div class="grid">
+    <!-- Q1 (MC) -->
+    <section class="card" id="q1">
+      <h2 class="qtitle">Q1. Revise sentence 9 (best way)</h2>
+      <div class="passage small">
+        <div class="sent"><span class="snum">Sentence 9:</span>The shoes quickly became popular because they were comfortable, and they were popular because they were easy to clean.</div>
+      </div>
+      <div class="mc" role="radiogroup" aria-label="Question 1 choices">
+        <label><input type="radio" name="q1" value="A"> A) The shoes quickly became popular because they were comfortable and easy to clean.</label>
+        <label><input type="radio" name="q1" value="B"> B) The shoes quickly became popular because they were comfortable, they were also easy to clean.</label>
+        <label><input type="radio" name="q1" value="C"> C) Quickly popular because they were comfortable, the shoes were also easy to clean.</label>
+        <label><input type="radio" name="q1" value="D"> D) Because the shoes quickly became popular, they were comfortable and easy to clean.</label>
+      </div>
+      <div class="btns">
+        <button class="submit" data-q="q1">Submit</button>
+        <button class="ghost reset" data-q="q1">Reset</button>
+      </div>
+      <div class="feedback" id="fb-q1" aria-live="polite"></div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="card" id="q2">
+      <h2 class="qtitle">Q2. Add a transition at the start of sentence 14</h2>
+      <div class="passage small">
+        <div class="sent">
+          <span class="snum">Sentence 14:</span>
+          <span class="drop" data-q="q2" aria-label="Drop transition here" tabindex="0"></span>
+          <span>People were referring to the new shoes as sneakers, and the name stuck.</span>
+        </div>
+      </div>
+      <div class="small">Answer bank — drag one:</div>
+      <div class="bank" id="bank-q2">
+        <div class="choice" draggable="true" data-q="q2" data-val="For example">For example</div>
+        <div class="choice" draggable="true" data-q="q2" data-val="However">However</div>
+        <div class="choice" draggable="true" data-q="q2" data-val="Soon">Soon</div>
+        <div class="choice" draggable="true" data-q="q2" data-val="In conclusion">In conclusion</div>
+      </div>
+      <div class="btns">
+        <button class="submit" data-q="q2">Submit</button>
+        <button class="secondary preview" data-q="q2">Read it aloud</button>
+        <button class="ghost reset" data-q="q2">Reset</button>
+      </div>
+      <div class="feedback" id="fb-q2" aria-live="polite"></div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="card" id="q3">
+      <h2 class="qtitle">Q3. Add a supporting sentence after sentence 15</h2>
+      <div class="passage small">
+        <div class="sent"><span class="snum">Sentence 15:</span>In 1917 a company called Converse invented an athletic shoe for basketball players.</div>
+        <div class="sent"><span class="snum">Add after 15:</span><span class="drop" data-q="q3" aria-label="Drop supporting sentence here" tabindex="0"></span></div>
+      </div>
+      <div class="small">Answer bank — drag one:</div>
+      <div class="bank" id="bank-q3">
+        <div class="choice" draggable="true" data-q="q3" data-val="People everywhere enjoy playing and watching basketball.">People everywhere enjoy playing and watching basketball.</div>
+        <div class="choice" draggable="true" data-q="q3" data-val="This was in the beginning of the 1900s that this happened.">This was in the beginning of the 1900s that this happened.</div>
+        <div class="choice" draggable="true" data-q="q3" data-val="It had a higher top to support the ankle.">It had a higher top to support the ankle.</div>
+        <div class="choice" draggable="true" data-q="q3" data-val="Basketball had been invented in 1891.">Basketball had been invented in 1891.</div>
+      </div>
+      <div class="btns">
+        <button class="submit" data-q="q3">Submit</button>
+        <button class="secondary preview" data-q="q3">Read it aloud</button>
+        <button class="ghost reset" data-q="q3">Reset</button>
+      </div>
+      <div class="feedback" id="fb-q3" aria-live="polite"></div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="card" id="q4">
+      <h2 class="qtitle">Q4. Clarify sentence 25 by replacing <em>them</em></h2>
+      <div class="passage small">
+        <div class="sent">
+          <span class="snum">Sentence 25:</span>
+          Shoe manufacturers use high-tech materials to make shoes that are good for
+          <span class="drop" data-q="q4" aria-label="Drop replacement here" tabindex="0"></span>.
+        </div>
+      </div>
+      <div class="small">Answer bank — drag one:</div>
+      <div class="bank" id="bank-q4">
+        <div class="choice" draggable="true" data-q="q4" data-val="sneakers">sneakers</div>
+        <div class="choice" draggable="true" data-q="q4" data-val="others">others</div>
+        <div class="choice" draggable="true" data-q="q4" data-val="big companies">big companies</div>
+        <div class="choice" draggable="true" data-q="q4" data-val="people’s feet">people’s feet</div>
+      </div>
+      <div class="btns">
+        <button class="submit" data-q="q4">Submit</button>
+        <button class="secondary preview" data-q="q4">Read it aloud</button>
+        <button class="ghost reset" data-q="q4">Reset</button>
+      </div>
+      <div class="feedback" id="fb-q4" aria-live="polite"></div>
+    </section>
+
+    <!-- Q5 -->
+    <section class="card" id="q5">
+      <h2 class="qtitle">Q5. Add a topic sentence before sentence 27</h2>
+      <div class="passage small">
+        <div class="sent"><span class="snum">Add before 27:</span><span class="drop" data-q="q5" aria-label="Drop topic sentence here" tabindex="0"></span></div>
+        <div class="sent"><span class="snum">Sentence 27:</span>If you travel to other countries, you’ll see many different styles.</div>
+      </div>
+      <div class="small">Answer bank — drag one:</div>
+      <div class="bank" id="bank-q5">
+        <div class="choice" draggable="true" data-q="q5" data-val="Sneakers are now worn all over the world.">Sneakers are now worn all over the world.</div>
+        <div class="choice" draggable="true" data-q="q5" data-val="A lightweight shoe is better for your foot and ankle.">A lightweight shoe is better for your foot and ankle.</div>
+        <div class="choice" draggable="true" data-q="q5" data-val="In other countries there are many different styles of shoes.">In other countries there are many different styles of shoes.</div>
+        <div class="choice" draggable="true" data-q="q5" data-val="There are sneakers in England, Canada, and South Africa today.">There are sneakers in England, Canada, and South Africa today.</div>
+      </div>
+      <div class="btns">
+        <button class="submit" data-q="q5">Submit</button>
+        <button class="secondary preview" data-q="q5">Read it aloud</button>
+        <button class="ghost reset" data-q="q5">Reset</button>
+      </div>
+      <div class="feedback" id="fb-q5" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <p><strong>Teacher tools:</strong> Use <span class="kbd">Reset</span> on any card or press <span class="kbd">R</span> to reset the currently focused question. Inserted chips are removable—click to return them to the bank.</p>
+    <p class="small">Content adapted from STAAR Grade 4 Writing (April 2014) released test. Texas Education Agency © 2014. Used with user-supplied copy for classroom instruction. All other UI © you. </p>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-back" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <h3 id="m-title">Is this your final answer?</h3>
+    <p>Once accepted, correct responses will lock in place.</p>
+    <div class="btns">
+      <button id="m-yes">Yes, submit</button>
+      <button class="ghost" id="m-no">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ====== Answer Key ====== */
+const ANSWERS = {
+  q1: 'A',
+  q2: 'Soon',
+  q3: 'It had a higher top to support the ankle.',
+  q4: 'people’s feet',
+  q5: 'Sneakers are now worn all over the world.'
+};
+
+/* ====== Drag & Drop Engine ====== */
+let dragData = null; // { q, val, node }
+document.querySelectorAll('.choice[draggable="true"]').forEach(ch => {
+  ch.addEventListener('dragstart', e => {
+    dragData = { q: ch.dataset.q, val: ch.dataset.val, node: ch };
+    e.dataTransfer.setData('text/plain', JSON.stringify(dragData));
+    e.dataTransfer.effectAllowed = 'move';
+  });
+});
+
+document.querySelectorAll('.drop').forEach(drop => {
+  drop.addEventListener('dragover', e => {
+    const incoming = JSON.parse(e.dataTransfer.getData('text/plain') || '{}');
+    if (incoming.q === drop.dataset.q && drop.dataset.filled !== 'true') {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+    }
+  });
+  drop.addEventListener('drop', e => {
+    e.preventDefault();
+    const incoming = JSON.parse(e.dataTransfer.getData('text/plain') || '{}');
+    if (!incoming.val || incoming.q !== drop.dataset.q || drop.dataset.filled === 'true') return;
+    insertChip(drop, incoming.val, incoming.node);
+  });
+  // keyboard support: press Enter to cycle available choices
+  drop.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const q = drop.dataset.q;
+    if (drop.dataset.filled === 'true') return;
+    const bank = document.getElementById(`bank-${q}`);
+    const firstAvailable = [...bank.querySelectorAll('.choice')].find(c => c.dataset.used !== 'true');
+    if (firstAvailable) insertChip(drop, firstAvailable.dataset.val, firstAvailable);
+  });
+});
+
+function insertChip(drop, val, originNode){
+  const chip = document.createElement('span');
+  chip.className = 'chip';
+  chip.textContent = val;
+  chip.setAttribute('role','button');
+  chip.title = 'Click to remove and return to bank';
+  chip.addEventListener('click', () => {
+    // remove and free original choice
+    drop.textContent = '';
+    drop.appendChild(document.createTextNode(''));
+    drop.dataset.filled = 'false';
+    originNode.dataset.used = 'false';
+    originNode.removeAttribute('data-used');
+    drop.appendChild(document.createTextNode(''));
+  });
+  // Mark origin as used
+  originNode.dataset.used = 'true';
+  // Clear and insert
+  drop.textContent = '';
+  drop.appendChild(chip);
+  drop.dataset.filled = 'true';
+}
+
+/* ====== Modal confirm ====== */
+const modal = document.getElementById('modal');
+let pendingSubmit = null;
+document.querySelectorAll('.submit').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    pendingSubmit = btn.dataset.q;
+    openModal();
+  });
+});
+document.getElementById('m-yes').addEventListener('click', ()=>{
+  if (pendingSubmit) evaluate(pendingSubmit);
+  closeModal();
+});
+document.getElementById('m-no').addEventListener('click', closeModal);
+modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+function openModal(){ modal.style.display='flex'; }
+function closeModal(){ modal.style.display='none'; pendingSubmit=null; }
+
+/* ====== Evaluate, Preview, Reset ====== */
+function evaluate(q){
+  const fb = document.getElementById(`fb-${q}`);
+  if (q === 'q1'){
+    const picked = document.querySelector('input[name="q1"]:checked');
+    if (!picked){ fb.innerHTML = '<span class="bad">Choose an answer before submitting.</span>'; return; }
+    const correct = picked.value === ANSWERS[q];
+    fb.innerHTML = correct ? '<span class="ok">✔ Correct! Sentence is concise and avoids repetition.</span>'
+                           : '<span class="bad">✘ Not quite. Try again.</span>';
+    if (correct){
+      // lock radios
+      document.querySelectorAll('input[name="q1"]').forEach(r=>r.disabled=true);
+      document.querySelector('#q1 .submit').disabled = true;
+    }
+    return;
+  }
+  // Drag/drop questions:
+  const drop = document.querySelector(`.drop[data-q="${q}"]`);
+  if (!drop || drop.dataset.filled!=='true'){
+    fb.innerHTML = '<span class="bad">Place an answer in the sentence first.</span>';
+    return;
+  }
+  const val = drop.querySelector('.chip')?.textContent || '';
+  const correct = val === ANSWERS[q];
+  fb.innerHTML = correct ? '<span class="ok">✔ Correct! Locked.</span>'
+                         : '<span class="bad">✘ That doesn’t fit best — try another choice.</span>';
+  if (correct){
+    // lock this question: disable all choices & submission
+    document.querySelectorAll(`.choice[data-q="${q}"]`).forEach(c=>c.setAttribute('draggable','false'));
+    drop.querySelector('.chip').style.cursor='default';
+    drop.querySelector('.chip').title='Locked';
+    drop.querySelector('.chip').replaceWith(drop.querySelector('.chip').cloneNode(true)); // remove click handler
+    document.querySelector(`#${q} .submit`).disabled = true;
+  }
+}
+
+document.querySelectorAll('.preview').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const q = btn.dataset.q;
+    let text = '';
+    if (q==='q2'){
+      const t = document.querySelector('.drop[data-q="q2"] .chip')?.textContent || '_____';
+      text = `${t} People were referring to the new shoes as sneakers, and the name stuck.`;
+    } else if (q==='q3'){
+      const t = document.querySelector('.drop[data-q="q3"] .chip')?.textContent || '_____';
+      text = `In 1917 a company called Converse invented an athletic shoe for basketball players. ${t}`;
+    } else if (q==='q4'){
+      const t = document.querySelector('.drop[data-q="q4"] .chip')?.textContent || '_____';
+      text = `Shoe manufacturers use high-tech materials to make shoes that are good for ${t}.`;
+    } else if (q==='q5'){
+      const t = document.querySelector('.drop[data-q="q5"] .chip')?.textContent || '_____';
+      text = `${t} If you travel to other countries, you’ll see many different styles.`;
+    }
+    speak(text);
+  });
+});
+
+document.querySelectorAll('.reset').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const q = btn.dataset.q;
+    resetQ(q);
+  });
+});
+
+function resetQ(q){
+  const card = document.getElementById(q);
+  // feedback
+  document.getElementById(`fb-${q}`).textContent='';
+  // radios
+  if (q==='q1'){
+    card.querySelectorAll('input[name="q1"]').forEach(r=>{ r.checked=false; r.disabled=false; });
+    card.querySelector('.submit').disabled = false;
+    return;
+  }
+  // dropzone
+  const drop = card.querySelector('.drop');
+  if (drop){
+    drop.dataset.filled='false'; drop.textContent='';
+  }
+  // choices
+  card.querySelectorAll('.choice').forEach(c=>{
+    c.dataset.used='false'; c.setAttribute('draggable','true'); c.style.opacity='1';
+  });
+  card.querySelector('.submit').disabled=false;
+}
+
+// quick keyboard reset for focused card
+document.addEventListener('keydown', e=>{
+  if (e.key.toLowerCase() === 'r'){
+    const focusedCard = e.target.closest('.card');
+    if (focusedCard) resetQ(focusedCard.id);
+  }
+});
+
+/* ====== Simple TTS preview (no network) ====== */
+function speak(text){
+  if (!('speechSynthesis' in window)){ alert(text); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.95; u.pitch = 1; u.lang = 'en-US';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+</script>
+</body>
+</html>
